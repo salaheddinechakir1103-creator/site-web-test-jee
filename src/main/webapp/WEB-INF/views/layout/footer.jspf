@@ -1,0 +1,38 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="requestUri" value="${pageContext.request.requestURI}" />
+<c:set var="isAdminLayout" value="${fn:startsWith(requestUri, ctx.concat('/admin')) and not fn:startsWith(requestUri, ctx.concat('/admin/login'))}" />
+
+<c:choose>
+  <c:when test="${isAdminLayout}">
+        </div>
+      </main>
+
+      <footer class="admin-footer">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-6">
+              <p class="mb-0 text-muted">© 2025 Modern Bootstrap Admin Template</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+              <p class="mb-0 text-muted">Built with Bootstrap 5.3.7</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+    <div aria-live="polite" aria-atomic="true" class="position-fixed top-0 end-0 p-3" style="z-index: 11">
+      <div id="toast-container"></div>
+    </div>
+  </c:when>
+  <c:otherwise>
+    </main>
+  </c:otherwise>
+</c:choose>
+
+<script type="module" crossorigin src="${ctx}/assets/metis/assets/main-BPhDq89w.js"></script>
+</body>
+</html>
